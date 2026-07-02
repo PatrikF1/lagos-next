@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { motion, useScroll, useTransform, AnimatePresence, type Variants } from 'framer-motion';
 import ScrollExpandMedia from '@/components/blocks/scroll-expansion-hero';
 
 /* ─── palette (color tokens only — layout via Tailwind) ─── */
@@ -221,7 +221,7 @@ function StoryMedia() {
 }
 
 /* ─── menu item animation variants ─── */
-const itemVariants = {
+const itemVariants: Variants = {
   hidden:  { opacity: 0, y: 14 },
   visible: (i: number) => ({ opacity: 1, y: 0, transition: { duration: 0.38, delay: i * 0.055, ease: [0.16, 1, 0.3, 1] } }),
 };
