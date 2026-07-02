@@ -42,6 +42,17 @@ function SiteHeader() {
 
   const navLinks = ['Story', 'Menu', 'Gallery', 'Visit'];
 
+  /* smooth-slide to a section, offset for the fixed header */
+  const slideTo = (id: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    const target = id === '' ? document.body : document.getElementById(id);
+    if (!target) return;
+    const headerH = window.innerWidth >= 768 ? 72 : 68;
+    const y = id === '' ? 0 : target.getBoundingClientRect().top + window.scrollY - headerH;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+    setMenuOpen(false);
+  };
+
   return (
     <div className="fixed inset-x-0 top-0 z-[200]">
       <header
@@ -51,7 +62,7 @@ function SiteHeader() {
         <div className="w-full max-w-[1180px] mx-auto px-5 md:px-7 flex items-center justify-between gap-4">
 
           {/* Logo */}
-          <a href="#" className="flex items-center gap-2.5 no-underline flex-shrink-0">
+          <a href="#" onClick={slideTo('')} className="flex items-center gap-2.5 no-underline flex-shrink-0">
             <LogoMark size={28} />
             <span className="text-[18px] md:text-[20px] tracking-[0.12em] font-semibold" style={{ fontFamily: SERIF, color: C.text }}>
               LAGOS
@@ -61,7 +72,7 @@ function SiteHeader() {
           {/* Desktop links */}
           <nav aria-label="Primary" className="hidden md:flex items-center gap-8">
             {navLinks.map(s => (
-              <a key={s} href={`#${s.toLowerCase()}`}
+              <a key={s} href={`#${s.toLowerCase()}`} onClick={slideTo(s.toLowerCase())}
                 className="text-sm font-medium tracking-wide no-underline transition-colors duration-200"
                 style={{ color: C.text, opacity: 0.85 }}
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = C.amberLt; (e.currentTarget as HTMLElement).style.opacity = '1'; }}
@@ -72,7 +83,7 @@ function SiteHeader() {
           </nav>
 
           {/* Desktop CTA */}
-          <a href="#visit"
+          <a href="#visit" onClick={slideTo('visit')}
             className="hidden md:inline-flex items-center px-6 py-3 rounded-full text-[13px] font-bold tracking-[0.07em] uppercase no-underline flex-shrink-0 transition-opacity duration-200 hover:opacity-90"
             style={{ background: `linear-gradient(135deg,${C.amberLt},${C.amber})`, color: C.bg, boxShadow: '0 4px 18px -4px rgba(200,125,53,0.45)' }}>
             Reserve a Table
@@ -107,14 +118,14 @@ function SiteHeader() {
             <a key={s} href={`#${s.toLowerCase()}`}
               className="py-3 text-base font-medium no-underline border-b"
               style={{ color: C.text, borderColor: C.borderSoft }}
-              onClick={() => setMenuOpen(false)}>
+              onClick={slideTo(s.toLowerCase())}>
               {s}
             </a>
           ))}
           <a href="#visit"
             className="mt-4 py-3.5 rounded-full text-center text-[13px] font-bold tracking-[0.07em] uppercase no-underline"
             style={{ background: `linear-gradient(135deg,${C.amberLt},${C.amber})`, color: C.bg }}
-            onClick={() => setMenuOpen(false)}>
+            onClick={slideTo('visit')}>
             Reserve a Table
           </a>
         </nav>
