@@ -433,11 +433,11 @@ function SiteContent() {
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4" style={{ gridAutoRows: 200 }}>
             {[
               { span: true,  label: 'Terrace at golden hour',    img: '/image-main.png',       pos: 'center center' },
-              { span: false, label: 'Bar & string lights',       img: '/image-main.png',       pos: '85% center' },
+              { span: false, label: 'Professional barmen',       img: '/konobar.png',          pos: 'center center' },
               { span: false, label: 'Adriatic view',             img: '/image-main.png',       pos: '10% 40%' },
               { span: false, label: 'Signature pour',            img: '/signature pour.png',   pos: 'center 30%' },
               { span: true,  label: 'Evening on the rooftop',    img: '/image-main.png',       pos: 'center 70%' },
-              { span: false, label: 'Cocktail detail',           img: '/signature pour.png',   pos: '60% 60%' },
+              { span: false, label: 'Sweet and sour',            img: '/koktel2.png',          pos: 'center center' },
             ].map(({ span, label, img, pos }, idx) => (
               <motion.div
                 key={label}
